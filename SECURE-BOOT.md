@@ -2,7 +2,7 @@
 
 ## Current Status
 Your image is **fully compatible** with Secure Boot because:
-- Base image (bluefin-nvidia) is signed and Secure Boot ready
+- Base image (bluefin-nvidia-open) is signed and Secure Boot ready
 - NVIDIA drivers are signed with Microsoft UEFI keys
 - Build script only installs userspace packages
 - Images are signed with cosign
@@ -85,7 +85,7 @@ rpm-ostree status
    - Make sure you're using "Microsoft UEFI CA" mode
 
 2. **NVIDIA Driver Issues**
-   - The bluefin-nvidia base already has signed NVIDIA drivers
+   - The bluefin-nvidia-open base already has signed NVIDIA drivers
    - Don't manually install NVIDIA drivers
 
 3. **Can't Find Secure Boot in BIOS**

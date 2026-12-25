@@ -125,7 +125,7 @@ systemctl reboot
 ## Secure Boot
 
 This image is fully compatible with Secure Boot because:
-- Base image (bluefin-nvidia) is signed
+- Base image (bluefin-nvidia-open) is signed
 - No kernel modules are installed
 - All packages are from official repos or built from source
 
