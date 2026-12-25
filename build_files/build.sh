@@ -118,6 +118,27 @@ export VISUAL=nvim
 EOF
 echo "✅ nvim set as system editor"
 
+echo "📝 Disabling NVIDIA explicit sync for Ghostty..."
+# NVIDIA egl-wayland explicit sync + mutter crashes Ghostty with a Wayland
+# "Protocol error" (multi-GPU: monitor on the AMD iGPU). All launches go
+# through D-Bus activation of this unit, so the drop-in covers them.
+mkdir -p /usr/lib/systemd/user/app-com.mitchellh.ghostty.service.d
+cat > /usr/lib/systemd/user/app-com.mitchellh.ghostty.service.d/10-hublue-nvidia.conf << 'EOF'
+[Service]
+Environment=__NV_DISABLE_EXPLICIT_SYNC=1
+EOF
+echo "✅ Ghostty explicit sync drop-in installed"
+
+# Same for the Firefox flatpak (crashes with "failed to import supplied
+# dmabufs" via the same egl-wayland path). /var is not updated by image
+# upgrades, so create the system override at boot; "f" never overwrites an
+# existing override file.
+cat > /usr/lib/tmpfiles.d/hublue-firefox-nvidia.conf << 'EOF'
+d /var/lib/flatpak/overrides 0755 root root -
+f /var/lib/flatpak/overrides/org.mozilla.firefox 0644 root root - [Environment]\n__NV_DISABLE_EXPLICIT_SYNC=1\n
+EOF
+echo "✅ Firefox explicit sync override installed"
+
 ### Enable a systemd socket
 echo "🔌 Enabling podman.socket"
 systemctl enable podman.socket || {
