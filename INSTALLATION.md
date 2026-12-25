@@ -114,7 +114,7 @@ If you have another laptop running Bluefin, Bazzite, or Aurora, you can switch t
 
 If you want to go back to Bluefin:
 ```bash
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ublue-os/bluefin-nvidia:stable
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ublue-os/bluefin-nvidia-open:stable
 systemctl reboot
 ```
 
